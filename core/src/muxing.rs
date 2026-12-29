@@ -58,8 +58,12 @@ use futures::{
 };
 use multiaddr::Multiaddr;
 
-pub use self::boxed::{StreamMuxerBox, SubstreamBox};
+pub use self::{
+    bounded::{BoundedMuxer, BoundedStream, StreamCredits},
+    boxed::{StreamMuxerBox, SubstreamBox},
+};
 
+mod bounded;
 mod boxed;
 
 /// Provides multiplexing for a connection by allowing users to open substreams.
